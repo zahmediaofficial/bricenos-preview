@@ -10,9 +10,9 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=48ad0ecc77">
   <link rel="preload" as="image" href="assets/studio/scrunchie.webp">
-  <script src="shop.js" defer></script>
+  <script src="shop.js?v=5ffe71cf0c" defer></script>
 </head>
 <body id="home">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,7 +38,7 @@
   <symbol id="next" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
   <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5L22 10l-5 5 .9 7L12 18.6 5.8 22l1-7L2 10l7-1.5Z" fill="currentColor" stroke="none"/></symbol>
 </svg>
-<a class="skip" href="#collection">Skip to the collection</a>
+<a class="skip" href="#lookbook">Skip to the lookbook</a>
 <main>
   <section class="stage" aria-label="Briceno’s featured collection" aria-roledescription="carousel">
     <img class="room decor" src="assets/studio/room.webp" fetchpriority="high" alt="">
@@ -90,7 +90,7 @@
       <button class="next" type="button" aria-label="Next piece"><svg class="icon"><use href="#next"/></svg></button>
     </div>
     <nav class="dock" aria-label="Studio links">
-      <a href="#collection" title="Explore collection" aria-label="Explore collection"><svg class="icon"><use href="#tiles"/></svg></a>
+      <a href="#lookbook" title="Lookbook" aria-label="Open lookbook"><svg class="icon"><use href="#tiles"/></svg></a>
       <button type="button" class="saved-open" title="Favourites" aria-label="View favourites"><svg class="icon"><use href="#heart"/></svg><span class="counter" hidden></span></button>
       <button type="button" class="order-open" title="Custom orders" aria-label="Start a custom order"><svg class="icon"><use href="#message"/></svg></button>
       <a href="#story" title="Our story" aria-label="Our story"><svg class="icon"><use href="#person"/></svg></a>
@@ -99,13 +99,15 @@
     <img class="decor tailor" alt="" src="assets/studio/tailor.webp">
     <img class="decor lamp" alt="" src="assets/studio/light.webp">
     <img class="decor desk" alt="" src="assets/studio/furniture.webp">
+    <a class="step-in" href="#lookbook">Explore the lookbook <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
     <div class="sr" role="status" id="announcement"></div>
   </section>
   <dialog id="menu-box" class="panel">
     <button class="icon-button close" type="button" aria-label="Close menu"><svg class="icon"><use href="#close"/></svg></button>
     <nav aria-label="Full menu">
       <a href="#home">Showroom</a>
-      <a href="#collection">Collection</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#collection">Shop all 28</a>
       <button class="order-open" type="button">Custom orders</button>
       <button class="saved-open" type="button">Favourites</button>
       <a href="#story">Our story</a>
@@ -119,8 +121,145 @@
     <div class="matches"></div>
   </dialog>
 
+  <div class="gallery" id="lookbook">
+    <header class="gallery-top">
+      <div class="gallery-nav">
+        <a href="#home" class="wordmark" aria-label="Return to the showroom">Briceno’s</a>
+        <nav class="modes" aria-label="Browse the collection">
+          <a href="#lookbook" class="show-editorial" aria-current="page">Lookbook</a>
+          <a href="#collection" class="show-catalogue">Shop all <span>28</span></a>
+        </nav>
+        <div class="quick-tools">
+          <button type="button" data-open="search-box" aria-label="Search designs"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></button>
+          <button type="button" class="saved-open" aria-label="Favourites"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg><span class="kept-count" hidden></span></button>
+        </div>
+      </div>
+      <nav class="chapters" aria-label="Lookbook chapters"><a href="#bridal">Bridal</a><a href="#evening">Evening</a><a href="#silk">Silk</a><a href="#prints">Prints</a></nav>
+    </header>
+    <div class="look-stories">
+      <section class="spread bridal-story" id="bridal" aria-labelledby="bridal-title">
+        <button type="button" class="cover" data-piece="veil" data-view="1" aria-label="View the veil">
+          <span class="cover-frame"><img class="crop bridal-cover" src="assets/images/veil-side.jpg" alt="" decoding="async"></span>
+          <span class="cover-type" aria-hidden="true"><span class="folio">Nº 01<i></i>Bridal</span>
+              <span class="headline-text">Ivory <em>&amp; pearls</em></span></span>
+          <span class="inspect-link">View the veil<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+        </button>
+        <div class="pairing">
+          <h2 id="bridal-title"><span class="folio">Nº 01<i></i>Bridal</span>
+              <span class="headline-text">Ivory <em>&amp; pearls</em></span></h2>
+          <p>Pearls spill from the comb and dot the tulle. Echo them with a double strand at the neck.</p>
+          <div class="details-row">
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="veil" data-view="2">
+              <span class="window"><img class="crop veil" src="assets/images/veil-back.jpg" alt="" decoding="async"></span>
+              <span>Bridal veil</span>
+            </button>
+            <button type="button" class="keep" data-save="veil" aria-label="Save Bridal veil"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="pearls" data-view="0">
+              <span class="window"><img class="crop pearls" src="assets/images/pearl-set.jpg" alt="" decoding="async"></span>
+              <span>Custom pearl set</span>
+            </button>
+            <button type="button" class="keep" data-save="pearls" aria-label="Save Custom pearl set"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="spread evening-story" id="evening" aria-labelledby="evening-title">
+        <button type="button" class="cover" data-piece="lace" data-view="0" aria-label="View the dress">
+          <span class="cover-frame"><img class="crop evening-cover" src="assets/images/burgundy-lace.jpg" alt="" decoding="async"></span>
+          <span class="cover-type" aria-hidden="true"><span class="folio">Nº 02<i></i>Evening</span>
+              <span class="headline-text">Burgundy <em>&amp; gold</em></span></span>
+          <span class="inspect-link">View the dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+        </button>
+        <div class="pairing">
+          <h2 id="evening-title"><span class="folio">Nº 02<i></i>Evening</span>
+              <span class="headline-text">Burgundy <em>&amp; gold</em></span></h2>
+          <p>Pair burgundy lace with velvet in the same deep red. Gold flower earrings pick up the embroidery.</p>
+          <div class="details-row">
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="wine" data-view="0">
+              <span class="window"><img class="crop wine" src="assets/images/wine.jpg" alt="" decoding="async"></span>
+              <span>Wine velvet set</span>
+            </button>
+            <button type="button" class="keep" data-save="wine" aria-label="Save Wine velvet set"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="gold" data-view="0">
+              <span class="window"><img class="crop gold" src="assets/images/gold-set.jpg" alt="" decoding="async"></span>
+              <span>Gold charm set</span>
+            </button>
+            <button type="button" class="keep" data-save="gold" aria-label="Save Gold charm set"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="spread silk-story" id="silk" aria-labelledby="silk-title">
+        <button type="button" class="cover" data-piece="lavender" data-view="0" aria-label="View the scrunchie">
+          <span class="cover-frame"><img class="crop silk-cover" src="assets/images/lavender.jpg" alt="" decoding="async"></span>
+          <span class="cover-type" aria-hidden="true"><span class="folio">Nº 03<i></i>Silk</span>
+              <span class="headline-text">Shades <em>of silk</em></span></span>
+          <span class="inspect-link">View the scrunchie<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+        </button>
+        <div class="pairing">
+          <h2 id="silk-title"><span class="folio">Nº 03<i></i>Silk</span>
+              <span class="headline-text">Shades <em>of silk</em></span></h2>
+          <p>Match a lavender scrunchie to the silk on your pillow, or pick a brighter pink for bedtime.</p>
+          <div class="details-row">
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="lilac" data-view="0">
+              <span class="window"><img class="crop lilac" src="assets/images/lilac.jpg" alt="" decoding="async"></span>
+              <span>Lavender pillowcase set</span>
+            </button>
+            <button type="button" class="keep" data-save="lilac" aria-label="Save Lavender pillowcase set"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="sleep" data-view="0">
+              <span class="window"><img class="crop sleep" src="assets/images/sleep.jpg" alt="" decoding="async"></span>
+              <span>Pink silk sleep set</span>
+            </button>
+            <button type="button" class="keep" data-save="sleep" aria-label="Save Pink silk sleep set"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="spread prints-story" id="prints" aria-labelledby="prints-title">
+        <button type="button" class="cover" data-piece="plaid" data-view="2" aria-label="View the outfit">
+          <span class="cover-frame"><img class="crop prints-cover" src="assets/images/headdress.jpg" alt="" decoding="async"></span>
+          <span class="cover-type" aria-hidden="true"><span class="folio">Nº 04<i></i>Prints</span>
+              <span class="headline-text">In <em>full colour</em></span></span>
+          <span class="inspect-link">View the outfit<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+        </button>
+        <div class="pairing">
+          <h2 id="prints-title"><span class="folio">Nº 04<i></i>Prints</span>
+              <span class="headline-text">In <em>full colour</em></span></h2>
+          <p>Wide pleats turn plaid into a fan. See how a narrow strip of print changes a lapel or a cuff.</p>
+          <div class="details-row">
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="waistcoat" data-view="0">
+              <span class="window"><img class="crop waistcoat" src="assets/images/waistcoat.jpg" alt="" decoding="async"></span>
+              <span>Printed trim waistcoat</span>
+            </button>
+            <button type="button" class="keep" data-save="waistcoat" aria-label="Save Printed trim waistcoat"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="companion">
+            <button class="detail-tile" type="button" data-piece="tunic" data-view="0">
+              <span class="window"><img class="crop tunic" src="assets/images/tunic.jpg" alt="" decoding="async"></span>
+              <span>Tunic &amp; trousers</span>
+            </button>
+            <button type="button" class="keep" data-save="tunic" aria-label="Save Tunic &amp; trousers"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          </div>
+        </div>
+      </section>
+      <div class="look-end">
+        <a class="all-link" href="#collection">Shop all 28 pieces <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#home">Back to the showroom ↑</a>
+      </div>
+    </div>
   <section class="collection wrap section" id="collection" aria-labelledby="pieces-heading">
-    <h2 id="pieces-heading"><svg aria-hidden="true"><use href="#sprig"/></svg>The Collection<svg aria-hidden="true"><use href="#sprig"/></svg></h2>
+    <h2 id="pieces-heading" class="sr">All designs</h2>
     <div class="filters" role="group" aria-label="Filter the collection">
       <button aria-pressed="true" type="button">All pieces</button>
       <button aria-pressed="false" type="button">Clothing</button>
@@ -129,20 +268,45 @@
       <button aria-pressed="false" type="button">Jewellery</button>
       <button aria-pressed="false" type="button">Silk sets</button>
     </div>
-    <div class="catalogue-tools">
-      <span id="results" role="status">28 pieces</span>
-      <button type="button" data-open="search-box"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>Search</button>
-      <button type="button" class="saved-open"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Favourites</button>
-    </div>
+    <div class="catalogue-tools"><span id="results" role="status">28 pieces</span><a href="#lookbook">Back to the lookbook ↑</a></div>
     <div class="products">
-      <article class="card" id="piece-lavender">
-        <a class="open-piece" data-piece="lavender" href="https://www.facebook.com/photo.php?fbid=1276566363348707" target="_blank" rel="noopener">
-          <span class="window"><img class="crop lavender" src="assets/images/lavender.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Lavender scrunchie<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Hair accessories</span>
+      <article class="card" id="piece-plaid">
+        <a class="open-piece" data-piece="plaid" href="https://www.facebook.com/photo.php?fbid=830929301245751" target="_blank" rel="noopener">
+          <span class="window"><img class="crop plaid" src="assets/images/plaid.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Plaid wrap &amp; dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
         </a>
-        <p class="card-description">A soft lavender scrunchie with full, gathered folds and a satin sheen.</p>
-        <button class="icon-button card-save" type="button" data-save="lavender" aria-label="Save to favourites, Lavender scrunchie"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">A white off-the-shoulder dress with a ruffled neckline and flared hem. A removable plaid wrap and matching standing headpiece complete the outfit.</p>
+        <img hidden src="assets/images/ruffle.jpg" alt="White ruffled dress without the plaid wrap" fetchpriority="low">
+        <img hidden src="assets/images/headdress.jpg" alt="Matching pleated plaid headpiece" fetchpriority="low">
+        <button class="icon-button card-save" type="button" data-save="plaid" aria-label="Save to favourites, Plaid wrap &amp; dress"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-tunic">
+        <a class="open-piece" data-piece="tunic" href="https://www.facebook.com/photo.php?fbid=834599990878682" target="_blank" rel="noopener">
+          <span class="window"><img class="crop tunic" src="assets/images/tunic.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Tunic &amp; trousers<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A custom men’s suit with a long black tunic and matching trousers. Colourful African-inspired print frames the placket, pocket and cuffs.</p>
+        <button class="icon-button card-save" type="button" data-save="tunic" aria-label="Save to favourites, Tunic &amp; trousers"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-jacket">
+        <a class="open-piece" data-piece="jacket" href="https://www.facebook.com/photo.php?fbid=826216901716991" target="_blank" rel="noopener">
+          <span class="window"><img class="crop jacket" src="assets/images/jacket.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Forest green jacket<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A tailored dark green jacket with flap pockets and a fitted waist, styled here with a pastel scarf.</p>
+        <button class="icon-button card-save" type="button" data-save="jacket" aria-label="Save to favourites, Forest green jacket"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-waistcoat">
+        <a class="open-piece" data-piece="waistcoat" href="https://www.facebook.com/photo.php?fbid=1940849090253761" target="_blank" rel="noopener">
+          <span class="window"><img class="crop waistcoat" src="assets/images/waistcoat.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Printed trim waistcoat<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A black waistcoat with gold-tone buttons and a colourful panel along one lapel.</p>
+        <button class="icon-button card-save" type="button" data-save="waistcoat" aria-label="Save to favourites, Printed trim waistcoat"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-lace">
         <a class="open-piece" data-piece="lace" href="https://www.facebook.com/photo.php?fbid=1432727901065885" target="_blank" rel="noopener">
@@ -152,6 +316,33 @@
         </a>
         <p class="card-description">Floral lace falls in loose sleeves over a fitted burgundy dress.</p>
         <button class="icon-button card-save" type="button" data-save="lace" aria-label="Save to favourites, Burgundy lace dress"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-shimmer">
+        <a class="open-piece" data-piece="shimmer" href="https://www.facebook.com/photo.php?fbid=1619733179032022" target="_blank" rel="noopener">
+          <span class="window"><img class="crop shimmer" src="assets/images/pink-shimmer.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Pink shimmer dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A metallic pink pencil dress with a V neckline and short puff sleeves.</p>
+        <button class="icon-button card-save" type="button" data-save="shimmer" aria-label="Save to favourites, Pink shimmer dress"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-cape">
+        <a class="open-piece" data-piece="cape" href="https://www.facebook.com/photo.php?fbid=1754077038930968" target="_blank" rel="noopener">
+          <span class="window"><img class="crop cape" src="assets/images/cape.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Gold-trimmed pencil dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A textured black pencil dress with a separate embroidered lace layer. Gold trim follows the curved edges and sleeves.</p>
+        <button class="icon-button card-save" type="button" data-save="cape" aria-label="Save to favourites, Gold-trimmed pencil dress"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-cardigan">
+        <a class="open-piece" data-piece="cardigan" href="https://www.facebook.com/photo.php?fbid=1240305133641497" target="_blank" rel="noopener">
+          <span class="window"><img class="crop cardigan" src="assets/images/cardigan.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Black lace cardigan<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Clothing</span>
+        </a>
+        <p class="card-description">A sheer, open-front cardigan with a dotted lace pattern and a draped collar.</p>
+        <button class="icon-button card-save" type="button" data-save="cardigan" aria-label="Save to favourites, Black lace cardigan"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-veil">
         <a class="open-piece" data-piece="veil" href="https://www.facebook.com/photo.php?fbid=1955476092124394" target="_blank" rel="noopener">
@@ -174,23 +365,14 @@
         <p class="card-description">Two strands of pearls with sparkling accents, paired with earrings and a bracelet.</p>
         <button class="icon-button card-save" type="button" data-save="pearls" aria-label="Save to favourites, Custom pearl set"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-tunic">
-        <a class="open-piece" data-piece="tunic" href="https://www.facebook.com/photo.php?fbid=834599990878682" target="_blank" rel="noopener">
-          <span class="window"><img class="crop tunic" src="assets/images/tunic.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Tunic &amp; trousers<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
+      <article class="card" id="piece-gold">
+        <a class="open-piece" data-piece="gold" href="https://www.facebook.com/photo.php?fbid=1622040858801254" target="_blank" rel="noopener">
+          <span class="window"><img class="crop gold" src="assets/images/gold-set.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Gold charm set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Jewellery</span>
         </a>
-        <p class="card-description">A custom men’s suit with a long black tunic and matching trousers. Colourful African-inspired print frames the placket, pocket and cuffs.</p>
-        <button class="icon-button card-save" type="button" data-save="tunic" aria-label="Save to favourites, Tunic &amp; trousers"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-lilac">
-        <a class="open-piece" data-piece="lilac" href="https://www.facebook.com/photo.php?fbid=1402265104112165" target="_blank" rel="noopener">
-          <span class="window"><img class="crop lilac" src="assets/images/lilac.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Lavender pillowcase set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Silk sets</span>
-        </a>
-        <p class="card-description">Lavender silk pillowcases with two matching scrunchies. The gathered edges catch the light against the smooth silk.</p>
-        <button class="icon-button card-save" type="button" data-save="lilac" aria-label="Save to favourites, Lavender pillowcase set"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">Delicate floral charms on a gold-tone necklace with coordinating earrings and bracelet.</p>
+        <button class="icon-button card-save" type="button" data-save="gold" aria-label="Save to favourites, Gold charm set"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-ribbon">
         <a class="open-piece" data-piece="ribbon" href="https://www.facebook.com/photo.php?fbid=1268575080814502" target="_blank" rel="noopener">
@@ -201,14 +383,14 @@
         <p class="card-description">Long black ribbons dotted with pearls trail from a gathered scrunchie.</p>
         <button class="icon-button card-save" type="button" data-save="ribbon" aria-label="Save to favourites, Pearl ribbon scrunchie"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-shimmer">
-        <a class="open-piece" data-piece="shimmer" href="https://www.facebook.com/photo.php?fbid=1619733179032022" target="_blank" rel="noopener">
-          <span class="window"><img class="crop shimmer" src="assets/images/pink-shimmer.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Pink shimmer dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
+      <article class="card" id="piece-lavender">
+        <a class="open-piece" data-piece="lavender" href="https://www.facebook.com/photo.php?fbid=1276566363348707" target="_blank" rel="noopener">
+          <span class="window"><img class="crop lavender" src="assets/images/lavender.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Lavender scrunchie<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Hair accessories</span>
         </a>
-        <p class="card-description">A metallic pink pencil dress with a V neckline and short puff sleeves.</p>
-        <button class="icon-button card-save" type="button" data-save="shimmer" aria-label="Save to favourites, Pink shimmer dress"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">A soft lavender scrunchie with full, gathered folds and a satin sheen.</p>
+        <button class="icon-button card-save" type="button" data-save="lavender" aria-label="Save to favourites, Lavender scrunchie"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-green">
         <a class="open-piece" data-piece="green" href="https://www.facebook.com/photo.php?fbid=1301007377571272" target="_blank" rel="noopener">
@@ -219,89 +401,6 @@
         <p class="card-description">The Triple-Triple Flare scrunchie in olive green silk. Its wide, layered ruffles give it extra volume.</p>
         <button class="icon-button card-save" type="button" data-save="green" aria-label="Save to favourites, Jumbo flare scrunchie"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-cape">
-        <a class="open-piece" data-piece="cape" href="https://www.facebook.com/photo.php?fbid=1754077038930968" target="_blank" rel="noopener">
-          <span class="window"><img class="crop cape" src="assets/images/cape.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Gold-trimmed pencil dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
-        </a>
-        <p class="card-description">A textured black pencil dress with a separate embroidered lace layer. Gold trim follows the curved edges and sleeves.</p>
-        <button class="icon-button card-save" type="button" data-save="cape" aria-label="Save to favourites, Gold-trimmed pencil dress"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-bonnet">
-        <a class="open-piece" data-piece="bonnet" href="https://www.facebook.com/photo.php?fbid=1966160977722572" target="_blank" rel="noopener">
-          <span class="window"><img class="crop bonnet" src="assets/images/pink-bonnet.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Hot pink silk bonnet<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Hair accessories</span>
-        </a>
-        <p class="card-description">A bright pink silk bonnet with little ears, a bow and a gathered edge.</p>
-        <button class="icon-button card-save" type="button" data-save="bonnet" aria-label="Save to favourites, Hot pink silk bonnet"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-gold">
-        <a class="open-piece" data-piece="gold" href="https://www.facebook.com/photo.php?fbid=1622040858801254" target="_blank" rel="noopener">
-          <span class="window"><img class="crop gold" src="assets/images/gold-set.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Gold charm set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Jewellery</span>
-        </a>
-        <p class="card-description">Delicate floral charms on a gold-tone necklace with coordinating earrings and bracelet.</p>
-        <button class="icon-button card-save" type="button" data-save="gold" aria-label="Save to favourites, Gold charm set"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-plaid">
-        <a class="open-piece" data-piece="plaid" href="https://www.facebook.com/photo.php?fbid=830929301245751" target="_blank" rel="noopener">
-          <span class="window"><img class="crop plaid" src="assets/images/plaid.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Plaid wrap &amp; dress<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
-        </a>
-        <p class="card-description">A white off-the-shoulder dress with a ruffled neckline and flared hem. A removable plaid wrap and matching standing headpiece complete the outfit.</p>
-        <img hidden src="assets/images/ruffle.jpg" alt="White ruffled dress without the plaid wrap" fetchpriority="low">
-        <img hidden src="assets/images/headdress.jpg" alt="Matching pleated plaid headpiece" fetchpriority="low">
-        <button class="icon-button card-save" type="button" data-save="plaid" aria-label="Save to favourites, Plaid wrap &amp; dress"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-dots">
-        <a class="open-piece" data-piece="dots" href="https://www.facebook.com/photo.php?fbid=950476319291048" target="_blank" rel="noopener">
-          <span class="window"><img class="crop dots" src="assets/images/dots.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Polka-dot headband<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Hair accessories</span>
-        </a>
-        <p class="card-description">A black turban-style headband with tiny polka dots, matching earrings and two claw clips in black and brown.</p>
-        <button class="icon-button card-save" type="button" data-save="dots" aria-label="Save to favourites, Polka-dot headband"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-chocolate">
-        <a class="open-piece" data-piece="chocolate" href="https://www.facebook.com/photo.php?fbid=1327561591582517" target="_blank" rel="noopener">
-          <span class="window"><img class="crop chocolate" src="assets/images/chocolate.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Chocolate pillowcases<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Silk sets</span>
-        </a>
-        <p class="card-description">A custom king-size pair of chocolate brown silk pillowcases with an overlapping envelope closure.</p>
-        <button class="icon-button card-save" type="button" data-save="chocolate" aria-label="Save to favourites, Chocolate pillowcases"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-jacket">
-        <a class="open-piece" data-piece="jacket" href="https://www.facebook.com/photo.php?fbid=826216901716991" target="_blank" rel="noopener">
-          <span class="window"><img class="crop jacket" src="assets/images/jacket.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Forest green jacket<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
-        </a>
-        <p class="card-description">A tailored dark green jacket with flap pockets and a fitted waist, styled here with a pastel scarf.</p>
-        <button class="icon-button card-save" type="button" data-save="jacket" aria-label="Save to favourites, Forest green jacket"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-sleep">
-        <a class="open-piece" data-piece="sleep" href="https://www.facebook.com/photo.php?fbid=897210111284336" target="_blank" rel="noopener">
-          <span class="window"><img class="crop sleep" src="assets/images/sleep.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Pink silk sleep set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Silk sets</span>
-        </a>
-        <p class="card-description">A silk eye mask, pillowcase and scrunchie in a rich shade of pink.</p>
-        <button class="icon-button card-save" type="button" data-save="sleep" aria-label="Save to favourites, Pink silk sleep set"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-waistcoat">
-        <a class="open-piece" data-piece="waistcoat" href="https://www.facebook.com/photo.php?fbid=1940849090253761" target="_blank" rel="noopener">
-          <span class="window"><img class="crop waistcoat" src="assets/images/waistcoat.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Printed trim waistcoat<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
-        </a>
-        <p class="card-description">A black waistcoat with gold-tone buttons and a colourful panel along one lapel.</p>
-        <button class="icon-button card-save" type="button" data-save="waistcoat" aria-label="Save to favourites, Printed trim waistcoat"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
       <article class="card" id="piece-rainbow">
         <a class="open-piece" data-piece="rainbow" href="https://www.facebook.com/photo.php?fbid=1265535191118491" target="_blank" rel="noopener">
           <span class="window"><img class="crop rainbow" src="assets/images/rainbow.avif" alt="" decoding="async" fetchpriority="low"></span>
@@ -310,15 +409,6 @@
         </a>
         <p class="card-description">A slim scrunchie in jewel tones, shown here worn around the wrist.</p>
         <button class="icon-button card-save" type="button" data-save="rainbow" aria-label="Save to favourites, Rainbow scrunchie"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-teal">
-        <a class="open-piece" data-piece="teal" href="https://www.facebook.com/photo.php?fbid=1270974323907911" target="_blank" rel="noopener">
-          <span class="window"><img class="crop teal" src="assets/images/teal.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Teal baby bonnet<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Hair accessories</span>
-        </a>
-        <p class="card-description">A silk baby bonnet with a wide gathered edge and an attached head tie that knots into a bow.</p>
-        <button class="icon-button card-save" type="button" data-save="teal" aria-label="Save to favourites, Teal baby bonnet"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-headband">
         <a class="open-piece" data-piece="headband" href="https://www.facebook.com/photo.php?fbid=1930733187932018" target="_blank" rel="noopener">
@@ -329,41 +419,23 @@
         <p class="card-description">A white lace headband finished with a layered flower and a gold-tone centre.</p>
         <button class="icon-button card-save" type="button" data-save="headband" aria-label="Save to favourites, Newborn headband"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-scarf">
-        <a class="open-piece" data-piece="scarf" href="https://www.facebook.com/photo.php?fbid=952388375766509" target="_blank" rel="noopener">
-          <span class="window"><img class="crop scarf" src="assets/images/scarf.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Silk scarf gift set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Silk sets</span>
-        </a>
-        <p class="card-description">A silk head scarf, turban-style headband, scrunchie and pillowcase in a soft champagne shade.</p>
-        <button class="icon-button card-save" type="button" data-save="scarf" aria-label="Save to favourites, Silk scarf gift set"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-cardigan">
-        <a class="open-piece" data-piece="cardigan" href="https://www.facebook.com/photo.php?fbid=1240305133641497" target="_blank" rel="noopener">
-          <span class="window"><img class="crop cardigan" src="assets/images/cardigan.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Black lace cardigan<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
-          <span class="category">Clothing</span>
-        </a>
-        <p class="card-description">A sheer, open-front cardigan with a dotted lace pattern and a draped collar.</p>
-        <button class="icon-button card-save" type="button" data-save="cardigan" aria-label="Save to favourites, Black lace cardigan"><svg class="icon"><use href="#heart"/></svg></button>
-      </article>
-      <article class="card" id="piece-print">
-        <a class="open-piece" data-piece="print" href="https://www.facebook.com/photo.php?fbid=941317243540289" target="_blank" rel="noopener">
-          <span class="window"><img class="crop print" src="assets/images/print.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">African print headband<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+      <article class="card" id="piece-wine">
+        <a class="open-piece" data-piece="wine" href="https://www.facebook.com/photo.php?fbid=1156780745327270" target="_blank" rel="noopener">
+          <span class="window"><img class="crop wine" src="assets/images/wine.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Wine velvet set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
           <span class="category">Hair accessories</span>
         </a>
-        <p class="card-description">A turban-style headband with a central twist in purple, green and black African print, paired with matching earrings.</p>
-        <button class="icon-button card-save" type="button" data-save="print" aria-label="Save to favourites, African print headband"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">A tie-style velvet headband with a matching medium scrunchie in deep wine red.</p>
+        <button class="icon-button card-save" type="button" data-save="wine" aria-label="Save to favourites, Wine velvet set"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-claws">
-        <a class="open-piece" data-piece="claws" href="https://www.facebook.com/photo.php?fbid=842746953397319" target="_blank" rel="noopener">
-          <span class="window"><img class="crop claws" src="assets/images/claws.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Gold hair clip set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+      <article class="card" id="piece-dots">
+        <a class="open-piece" data-piece="dots" href="https://www.facebook.com/photo.php?fbid=950476319291048" target="_blank" rel="noopener">
+          <span class="window"><img class="crop dots" src="assets/images/dots.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Polka-dot headband<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
           <span class="category">Hair accessories</span>
         </a>
-        <p class="card-description">Two gold-tone claw clips and a beaded stretch scrunchie, brought together in a gift set.</p>
-        <button class="icon-button card-save" type="button" data-save="claws" aria-label="Save to favourites, Gold hair clip set"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">A black turban-style headband with tiny polka dots, matching earrings and two claw clips in black and brown.</p>
+        <button class="icon-button card-save" type="button" data-save="dots" aria-label="Save to favourites, Polka-dot headband"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-twist">
         <a class="open-piece" data-piece="twist" href="https://www.facebook.com/photo.php?fbid=1563436631328344" target="_blank" rel="noopener">
@@ -374,14 +446,68 @@
         <p class="card-description">One twisted silk headband and three skinny silk scrunchies, packaged together as a gift.</p>
         <button class="icon-button card-save" type="button" data-save="twist" aria-label="Save to favourites, Twisted silk headband set"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
-      <article class="card" id="piece-wine">
-        <a class="open-piece" data-piece="wine" href="https://www.facebook.com/photo.php?fbid=1156780745327270" target="_blank" rel="noopener">
-          <span class="window"><img class="crop wine" src="assets/images/wine.jpg" alt="" decoding="async" fetchpriority="low"></span>
-          <span class="item-title">Wine velvet set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+      <article class="card" id="piece-print">
+        <a class="open-piece" data-piece="print" href="https://www.facebook.com/photo.php?fbid=941317243540289" target="_blank" rel="noopener">
+          <span class="window"><img class="crop print" src="assets/images/print.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">African print headband<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
           <span class="category">Hair accessories</span>
         </a>
-        <p class="card-description">A tie-style velvet headband with a matching medium scrunchie in deep wine red.</p>
-        <button class="icon-button card-save" type="button" data-save="wine" aria-label="Save to favourites, Wine velvet set"><svg class="icon"><use href="#heart"/></svg></button>
+        <p class="card-description">A turban-style headband with a central twist in purple, green and black African print, paired with matching earrings.</p>
+        <button class="icon-button card-save" type="button" data-save="print" aria-label="Save to favourites, African print headband"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-bonnet">
+        <a class="open-piece" data-piece="bonnet" href="https://www.facebook.com/photo.php?fbid=1966160977722572" target="_blank" rel="noopener">
+          <span class="window"><img class="crop bonnet" src="assets/images/pink-bonnet.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Hot pink silk bonnet<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Hair accessories</span>
+        </a>
+        <p class="card-description">A bright pink silk bonnet with little ears, a bow and a gathered edge.</p>
+        <button class="icon-button card-save" type="button" data-save="bonnet" aria-label="Save to favourites, Hot pink silk bonnet"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-teal">
+        <a class="open-piece" data-piece="teal" href="https://www.facebook.com/photo.php?fbid=1270974323907911" target="_blank" rel="noopener">
+          <span class="window"><img class="crop teal" src="assets/images/teal.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Teal baby bonnet<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Hair accessories</span>
+        </a>
+        <p class="card-description">A silk baby bonnet with a wide gathered edge and an attached head tie that knots into a bow.</p>
+        <button class="icon-button card-save" type="button" data-save="teal" aria-label="Save to favourites, Teal baby bonnet"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-claws">
+        <a class="open-piece" data-piece="claws" href="https://www.facebook.com/photo.php?fbid=842746953397319" target="_blank" rel="noopener">
+          <span class="window"><img class="crop claws" src="assets/images/claws.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Gold hair clip set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Hair accessories</span>
+        </a>
+        <p class="card-description">Two gold-tone claw clips and a beaded stretch scrunchie, brought together in a gift set.</p>
+        <button class="icon-button card-save" type="button" data-save="claws" aria-label="Save to favourites, Gold hair clip set"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-lilac">
+        <a class="open-piece" data-piece="lilac" href="https://www.facebook.com/photo.php?fbid=1402265104112165" target="_blank" rel="noopener">
+          <span class="window"><img class="crop lilac" src="assets/images/lilac.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Lavender pillowcase set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Silk sets</span>
+        </a>
+        <p class="card-description">Lavender silk pillowcases with two matching scrunchies. The gathered edges catch the light against the smooth silk.</p>
+        <button class="icon-button card-save" type="button" data-save="lilac" aria-label="Save to favourites, Lavender pillowcase set"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-sleep">
+        <a class="open-piece" data-piece="sleep" href="https://www.facebook.com/photo.php?fbid=897210111284336" target="_blank" rel="noopener">
+          <span class="window"><img class="crop sleep" src="assets/images/sleep.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Pink silk sleep set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Silk sets</span>
+        </a>
+        <p class="card-description">A silk eye mask, pillowcase and scrunchie in a rich shade of pink.</p>
+        <button class="icon-button card-save" type="button" data-save="sleep" aria-label="Save to favourites, Pink silk sleep set"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
+      <article class="card" id="piece-scarf">
+        <a class="open-piece" data-piece="scarf" href="https://www.facebook.com/photo.php?fbid=952388375766509" target="_blank" rel="noopener">
+          <span class="window"><img class="crop scarf" src="assets/images/scarf.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Silk scarf gift set<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Silk sets</span>
+        </a>
+        <p class="card-description">A silk head scarf, turban-style headband, scrunchie and pillowcase in a soft champagne shade.</p>
+        <button class="icon-button card-save" type="button" data-save="scarf" aria-label="Save to favourites, Silk scarf gift set"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
       <article class="card" id="piece-champagne">
         <a class="open-piece" data-piece="champagne" href="https://www.facebook.com/photo.php?fbid=1331240517881291" target="_blank" rel="noopener">
@@ -392,10 +518,20 @@
         <p class="card-description">Standard-size silk pillowcases in pale champagne. The envelope fold tucks the pillow inside without an exposed zip.</p>
         <button class="icon-button card-save" type="button" data-save="champagne" aria-label="Save to favourites, Champagne pillowcases"><svg class="icon"><use href="#heart"/></svg></button>
       </article>
+      <article class="card" id="piece-chocolate">
+        <a class="open-piece" data-piece="chocolate" href="https://www.facebook.com/photo.php?fbid=1327561591582517" target="_blank" rel="noopener">
+          <span class="window"><img class="crop chocolate" src="assets/images/chocolate.jpg" alt="" decoding="async" fetchpriority="low"></span>
+          <span class="item-title">Chocolate pillowcases<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span>
+          <span class="category">Silk sets</span>
+        </a>
+        <p class="card-description">A custom king-size pair of chocolate brown silk pillowcases with an overlapping envelope closure.</p>
+        <button class="icon-button card-save" type="button" data-save="chocolate" aria-label="Save to favourites, Chocolate pillowcases"><svg class="icon"><use href="#heart"/></svg></button>
+      </article>
     </div>
-    <div class="catalogue-end"><a href="#collection">All pieces ↑</a><a href="#home">Back to showroom ↑</a></div>
+    <div class="catalogue-end"><a href="#collection">All pieces ↑</a><a href="#lookbook">Lookbook ↑</a><a href="#home">Back to showroom ↑</a></div>
 
   </section>
+  </div>
   <section id="story" class="story section" aria-labelledby="story-heading">
     <div class="wrap story-inner">
       <figure class="story-photo"><img src="assets/images/veil-back.jpg" alt="A bride walking down the aisle with a lace-edged veil" loading="lazy"></figure>

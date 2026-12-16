@@ -210,6 +210,7 @@ function openPiece(id,view=0){
     $('.views').append(b);
   });
   display(view);syncSaved();showDialog('piece-dialog');
+  attachSwipes(photos.length,display);
 }
 function filterBy(name){
   let count=0;
@@ -250,6 +251,8 @@ function showMatches(){
 $('#query').oninput=showMatches;
 function syncSaved(){
   const count=saved.size;
+  $('.kept-count').hidden=!count;
+  $('.kept-count').textContent=count;
   $('.counter').textContent=count;
   $('.counter').hidden=!count;
   $('#wall-save').dataset.save=slides[active].id;
@@ -273,7 +276,7 @@ function toggleSaved(id){
   try{localStorage.setItem('bricenos.saved',JSON.stringify([...saved]))}catch{}
   syncSaved();
 }
-$('.browse').onclick=()=>{$('#favourites').close();filterBy('All pieces');location.hash='collection'};
+$('.browse').onclick=()=>{$('#favourites').close();$('.show-catalogue').click()};
 function updateOrder(){
   const text=$('#note').value.trim();
   $('#order .ask').href=whatsapp('I’d like to discuss a custom order.\n'+$('#interest').value+(text?'\n'+text:''));
@@ -300,7 +303,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.open){
     if(b.dataset.open==='search-box'){$('#query').value='';showMatches()}
     showDialog(b.dataset.open);
-  }else if(b.dataset.piece)openPiece(b.id==="view-piece"?slides[active].id:b.dataset.piece);
+  }else if(b.dataset.piece)openPiece(b.id==="view-piece"?slides[active].id:b.dataset.piece,Number(b.dataset.view||0));
   else if(b.dataset.save||b.dataset.remove)toggleSaved(b.dataset.save||b.dataset.remove);
   else if(b.matches('.saved-open'))showDialog('favourites');
   else if(b.matches('.order-open'))startOrder();
@@ -310,3 +313,78 @@ document.documentElement.classList.add('interactive');
 filterBy('All pieces');
 selectSlide(0,1,false);
 setPlaying(playing);
+
+// Visitors choose the chapter. The photo spreads do not advance on a timer.
+const book=$('.gallery'), nav=$('.gallery-top');
+const chapters=$$('.chapters a');
+const spreads=chapters.map(a=>$(a.hash));
+const destinations=['#lookbook','#collection',...chapters.map(a=>a.hash)];
+function switchView(hash){
+  const shop=hash==='#collection';
+  book.classList.toggle('catalogue-active',shop);
+  $('.look-stories').hidden=shop;
+  $('.chapters').hidden=shop;
+  $('#collection').hidden=!shop;
+  for(const link of $$('.modes a')){
+    if((link.hash==='#collection')===shop)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  updateChapter();
+}
+function updateChapter(){
+  if($('.chapters').hidden)return;
+  const line=nav.offsetHeight+Math.min(150,window.innerHeight*.2);
+  let now=0;
+  spreads.forEach((spread,i)=>{if(spread.getBoundingClientRect().top<=line)now=i});
+  chapters.forEach((a,i)=>{
+    if(i===now)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+let scrollFrame=0;
+window.addEventListener('scroll',()=>{
+  if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateChapter()});
+},{passive:true});
+function visit(hash,instant=false){
+  switchView(hash);
+  const place=hash==='#collection'?book:$(hash);
+  place.scrollIntoView({block:'start',behavior:instant||reducedMotion.matches?'instant':'smooth'});
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(a.hash==='#home')switchView('#lookbook');
+  if(!destinations.includes(a.hash))return;
+  e.preventDefault();
+  if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+  visit(a.hash);
+  if(a.matches('.browse-all,.skip,.step-in,.dock a,.look-end a,.catalogue-end a,.catalogue-tools a,#menu-box a')){
+    $('.modes [aria-current]').focus({preventScroll:true});
+  }
+});
+window.addEventListener('popstate',()=>{
+  if(destinations.includes(location.hash))visit(location.hash,true);
+  else if(!location.hash||location.hash==='#home')switchView('#lookbook');
+});
+switchView(location.hash);
+if(destinations.includes(location.hash)){
+  visit(location.hash,true);
+}
+function attachSwipes(count,display){
+  const viewer=$('.viewer');
+  let down=null;
+  viewer.ontouchstart=e=>{
+    down=e.touches.length===1 && !e.target.closest('button')?e.touches[0]:null;
+  };
+  viewer.ontouchend=e=>{
+    if(!down||count<2)return;
+    const dx=e.changedTouches[0].clientX-down.clientX;
+    const dy=e.changedTouches[0].clientY-down.clientY;
+    down=null;
+    if(Math.abs(dx)>38 && Math.abs(dx)>1.5*Math.abs(dy)){
+      const current=$$('.views button').findIndex(b=>b.getAttribute('aria-pressed')==='true');
+      display((current+(dx<0?1:-1)+count)%count);
+    }
+  };
+  viewer.ontouchcancel=()=>{down=null};
+}
